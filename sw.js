@@ -1,4 +1,4 @@
-const CACHE_NAME = "khonsou-journal-v2";
+const CACHE_NAME = "khonsou-journal-v3";
 const APP_SHELL = [
   "./index.html",
   "./khonsou_journal.html",

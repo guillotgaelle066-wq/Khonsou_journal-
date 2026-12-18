@@ -1,147 +1,200 @@
 :root {
-  color-scheme: dark;
-  --night: #0d0f12;
-  --panel: #15191e;
-  --gold: #c9a24b;
+  --bg: #0f100c;
+  --card: #191a16;
+  --card-border: rgba(212, 175, 55, 0.22);
+  --gold: #d8b24c;
+  --gold-soft: rgba(216, 178, 76, 0.14);
   --text: #f3efe4;
-  --muted: #b7b1a3;
-  font-family: Georgia, "Times New Roman", serif;
-  background: var(--night);
-  color: var(--text);
+  --muted: #b7b1a1;
+  --input-bg: #11120e;
+  --radius: 22px;
 }
 
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
+html,
 body {
-  min-width: 320px;
-  min-height: 100vh;
   margin: 0;
-  background:
-    radial-gradient(ellipse at 50% 0, rgb(201 162 75 / 10%), transparent 48rem),
-    var(--night);
+  padding: 0;
+  background: radial-gradient(circle at top, #1d1d14 0%, var(--bg) 60%);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  min-height: 100vh;
 }
 
-.journal {
-  width: min(100% - 2rem, 720px);
+.khonsou-app {
+  width: 100%;
+  max-width: 520px;
   margin: 0 auto;
-  padding: 3.5rem 0 2rem;
+  padding: 28px 18px 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
 }
 
-.masthead { text-align: center; }
+.khonsou-header {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
 
-.moon-mark {
-  display: block;
+.khonsou-header::before {
+  content: "☾";
   width: 64px;
   height: 64px;
-  margin: 0 auto 1.25rem;
   border-radius: 18px;
+  display: grid;
+  place-items: center;
+  font-size: 32px;
+  color: var(--gold);
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
 }
 
-.eyebrow, .entry-count, .source-label {
-  color: var(--gold);
-  font-family: system-ui, sans-serif;
-  font-size: .75rem;
-  font-weight: 700;
-  letter-spacing: .14em;
+.khonsou-kicker {
+  margin: 6px 0 0;
+  font-size: 12px;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
+  color: var(--gold);
 }
 
 h1 {
-  margin: .35rem 0;
-  color: var(--gold);
-  font-size: clamp(2.6rem, 9vw, 4.5rem);
-  font-weight: 400;
-  letter-spacing: .035em;
-}
-
-.intro, footer { color: var(--muted); }
-
-.daily-card {
-  margin: 2.5rem auto 1.5rem;
-  padding: clamp(1.5rem, 5vw, 3rem);
-  border: 1px solid rgb(201 162 75 / 32%);
-  border-radius: 18px;
-  background: linear-gradient(145deg, rgb(255 255 255 / 3%), transparent 70%), var(--panel);
-  box-shadow: 0 1.5rem 5rem rgb(0 0 0 / 25%);
-}
-
-.date {
   margin: 0;
+  font-size: 40px;
+  font-weight: 500;
   color: var(--gold);
-  font-size: clamp(1.1rem, 4vw, 1.45rem);
-  text-align: center;
+  letter-spacing: 0.02em;
+}
+
+.khonsou-date {
+  margin: 0;
+  font-size: 18px;
+  color: var(--gold);
   text-transform: capitalize;
 }
 
-.rule {
-  width: 3rem;
-  height: 1px;
-  margin: 1.5rem auto;
-  background: var(--gold);
+.khonsou-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 4px;
 }
 
-.entry-count { margin: 0 0 .75rem; }
+.khonsou-card {
+  width: 100%;
+  background: linear-gradient(180deg, rgba(31, 32, 26, 0.92), rgba(20, 21, 17, 0.96));
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  padding: 22px 20px;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
+}
+
+.khonsou-meta {
+  margin: 0 0 10px;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
 
 h2 {
-  margin: 0 0 1rem;
-  font-size: clamp(1.6rem, 5vw, 2.15rem);
-  font-weight: 400;
+  margin: 0 0 14px;
+  font-size: 26px;
   line-height: 1.2;
-}
-
-.story {
-  min-height: 7rem;
-  margin: 0;
-  color: #e4dfd3;
-  font-size: 1.12rem;
-  line-height: 1.75;
-}
-
-.source-label {
-  margin: 1.5rem 0 .35rem;
-  font-size: .65rem;
-}
-
-.source { margin: 0; color: var(--muted); font-size: .95rem; }
-
-.date-navigation {
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-top: 2rem;
-}
-
-button {
-  min-height: 44px;
-  padding: .65rem 1rem;
-  border: 1px solid rgb(201 162 75 / 55%);
-  border-radius: 999px;
-  background: transparent;
+  font-weight: 500;
   color: var(--text);
-  font: 600 .9rem system-ui, sans-serif;
-  cursor: pointer;
 }
 
-button:hover, button:focus-visible {
-  border-color: var(--gold);
-  background: rgb(201 162 75 / 12%);
+p {
+  margin: 0 0 14px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text);
 }
 
-button:focus-visible, summary:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
-
-.references {
-  padding: 1rem 1.25rem;
-  border: 1px solid #34383d;
-  border-radius: 12px;
+.khonsou-source {
+  margin: 14px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 13px;
   color: var(--muted);
-  font: .9rem/1.6 system-ui, sans-serif;
 }
 
-.references summary { color: var(--text); cursor: pointer; }
-.references ul { padding-left: 1.25rem; }
-footer { margin-top: 2rem; font: .8rem/1.5 system-ui, sans-serif; text-align: center; }
+.journal-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+  font-size: 14px;
+  color: var(--gold);
+}
 
-@media (max-width: 420px) {
-  .journal { padding-top: 2rem; }
-  .date-navigation button { padding-inline: .75rem; }
+#journal-input {
+  width: 100%;
+  min-height: 150px;
+  resize: vertical;
+  border-radius: 16px;
+  border: 1px solid var(--card-border);
+  background: var(--input-bg);
+  color: var(--text);
+  padding: 14px 16px;
+  font-size: 16px;
+  line-height: 1.55;
+  font-family: inherit;
+  outline: none;
+}
+
+#journal-input:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px var(--gold-soft);
+}
+
+.khonsou-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+button,
+.import-label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--card-border);
+  background: var(--card);
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: center;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+button:hover:not(:disabled),
+.import-label:hover {
+  border-color: var(--gold);
+  background: var(--gold-soft);
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.khonsou-status {
+  margin: 12px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+  text-align: center;
 }
