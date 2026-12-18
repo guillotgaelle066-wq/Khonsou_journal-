@@ -1,51 +1,63 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#c9a24b">
-  <meta name="description" content="Une anecdote historique sur Khonsou, dieu lunaire de l'ancienne Égypte, pour chaque jour de l'année.">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f1115" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="./icon-180.png" />
+  <link rel="stylesheet" href="./styles.css" />
   <title>Khonsou — Journal lunaire</title>
-  <link rel="manifest" href="./manifest.json">
-  <link rel="icon" href="./icon-192.png" type="image/png">
-  <link rel="apple-touch-icon" href="./icon-180.png">
-  <link rel="stylesheet" href="./styles.css">
-  <script src="./app.js" defer></script>
 </head>
 <body>
-  <main class="journal">
-    <header class="masthead">
-      <img class="moon-mark" src="./icon-192.png" alt="" width="64" height="64">
-      <p class="eyebrow">Journal lunaire · Égypte ancienne</p>
+  <main class="khonsou-app">
+    <header class="khonsou-header">
+      <p class="khonsou-kicker">Journal lunaire · Égypte ancienne</p>
       <h1>Khonsou</h1>
-      <p class="intro">Un fragment d’histoire à découvrir chaque jour.</p>
+      <p id="date-fr" class="khonsou-date"></p>
+      <div class="khonsou-nav">
+        <button id="prev-day" type="button">Jour précédent</button>
+        <button id="today-day" type="button">Aujourd'hui</button>
+        <button id="next-day" type="button">Jour suivant</button>
+      </div>
     </header>
 
-    <section class="daily-card" aria-labelledby="daily-title">
-      <p id="today-date" class="date" aria-live="polite"></p>
-      <div class="rule" aria-hidden="true"></div>
-      <p id="entry-count" class="entry-count"></p>
-      <h2 id="daily-title"></h2>
-      <p id="daily-story" class="story"></p>
-      <p class="source-label">Repère bibliographique</p>
-      <p id="daily-source" class="source"></p>
-      <nav class="date-navigation" aria-label="Navigation par jour">
-        <button id="previous-day" type="button" aria-label="Afficher le jour précédent">← <span>Précédent</span></button>
-        <button id="next-day" type="button" aria-label="Afficher le jour suivant"><span>Suivant</span> →</button>
-      </nav>
+    <section class="khonsou-card" aria-label="Anecdote historique">
+      <p id="anecdote-meta" class="khonsou-meta"></p>
+      <h2 id="anecdote-title"></h2>
+      <p id="anecdote-body"></p>
+      <p id="anecdote-source" class="khonsou-source"></p>
     </section>
 
-    <details class="references">
-      <summary>À propos des anecdotes et des sources</summary>
-      <p>Les récits sont des résumés, non des citations. La stèle de Bakhtan est présentée comme un récit littéraire et religieux : son histoire n’est pas traitée comme un événement historique attesté.</p>
-      <ul>
-        <li>Richard H. Wilkinson, <cite>The Complete Gods and Goddesses of Ancient Egypt</cite>, Thames &amp; Hudson, 2003.</li>
-        <li>Miriam Lichtheim, <cite>Ancient Egyptian Literature, Volume II: The New Kingdom</cite>, University of California Press, 1976 — « The Possessed Princess » (stèle de Bakhtan).</li>
-        <li>Dieter Arnold, <cite>Temples of the Last Pharaohs</cite>, Oxford University Press, 1999 — architecture des temples tardifs.</li>
-      </ul>
-    </details>
+    <section class="khonsou-card" aria-label="Entrée de journal">
+      <div class="journal-top">
+        <label for="journal-input">Trace du jour (350 caractères max)</label>
+        <span id="char-count">0 / 350</span>
+      </div>
+      <textarea
+        id="journal-input"
+        maxlength="350"
+        rows="6"
+        placeholder="Écris l'observation, l'élan ou le point d'ancrage du jour..."
+      ></textarea>
+      <p id="save-status" class="khonsou-status">Sauvegarde locale active</p>
+    </section>
 
-    <footer>Les jours avancent avec le calendrier ; les récits reviennent selon le cycle du journal.</footer>
+    <section class="khonsou-card" aria-label="Sauvegarde et Drive">
+      <div class="khonsou-actions">
+        <button id="export-json" type="button">Exporter .json</button>
+        <label class="import-label">
+          Importer .json
+          <input id="import-json" type="file" accept="application/json" hidden />
+        </label>
+        <button id="connect-drive" type="button">Connecter Drive</button>
+        <button id="sync-drive" type="button" disabled>Synchroniser Drive</button>
+      </div>
+      <p id="drive-status" class="khonsou-status">Drive non connecté (export JSON prêt)</p>
+    </section>
   </main>
+
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script src="./app.js"></script>
 </body>
 </html>
